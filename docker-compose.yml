@@ -1,0 +1,32 @@
+# Democracy Solutions - Production Stack
+# Frontend container (Supabase managed separately via CLI)
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # Build-time args for SvelteKit (embedded at compile)
+        # Use public API URL for browser access via Cloudflare tunnel
+        PUBLIC_SUPABASE_URL: https://api.democracy.solutions
+        PUBLIC_SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0
+    container_name: democracy-frontend
+    restart: unless-stopped
+    ports:
+      - "3080:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOST=0.0.0.0
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+# Note: Supabase services run via `supabase start` (separate)
+# Note: Cardano stack (node, ogmios, kupo) runs via separate compose

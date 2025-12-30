@@ -1,0 +1,29 @@
+# Cloudflare Tunnel config for Democracy Solutions
+# Tunnel ID: ce97f855-2d6d-4e4f-8bf1-d1cea30438e7
+# Domain: democracy.solutions
+
+tunnel: ce97f855-2d6d-4e4f-8bf1-d1cea30438e7
+credentials-file: /home/jimmyb/.cloudflared/ce97f855-2d6d-4e4f-8bf1-d1cea30438e7.json
+
+ingress:
+  # Frontend (SvelteKit production container)
+  - hostname: democracy.solutions
+    service: http://localhost:3080
+    originRequest:
+      noTLSVerify: true
+
+  - hostname: www.democracy.solutions
+    service: http://localhost:3080
+    originRequest:
+      noTLSVerify: true
+
+  # Supabase API
+  - hostname: api.democracy.solutions
+    service: http://localhost:54321
+
+  # Supabase Studio (admin only)
+  - hostname: studio.democracy.solutions
+    service: http://localhost:54323
+
+  # Catch-all (required)
+  - service: http_status:404

@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "aiken-rag": {
+      "type": "sse",
+      "url": "http://localhost:8001/sse"
+    },
+    "lucid-rag": {
+      "type": "sse",
+      "url": "http://localhost:8002/sse"
+    },
+    "cardano-concepts": {
+      "type": "sse",
+      "url": "http://localhost:8003/sse"
+    }
+  }
+}

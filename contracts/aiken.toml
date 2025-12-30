@@ -1,0 +1,17 @@
+name = "democracy-solutions/contracts"
+version = "0.0.1"
+license = "MIT"
+description = "Voting smart contracts for Swedish associations"
+
+[repository]
+user = "james-q-barclay"
+project = "democracy.solutions"
+platform = "github"
+
+[[dependencies]]
+name = "aiken-lang/stdlib"
+version = "v2.2.0"
+source = "github"
+
+[config]
+# Plutus V2 features enabled by default
